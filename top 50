@@ -1,0 +1,434 @@
+# ------------------------------
+#       ARRAY PROBLEMS
+# ------------------------------
+
+# 1. Find Maximum Element
+def find_max(arr):
+    """Returns maximum element. Time: O(n), Space: O(1)"""
+    max_val = arr[0]
+    for num in arr[1:]:
+        if num > max_val:
+            max_val = num
+    return max_val
+
+
+
+# 2. Find Minimum Element
+def find_min(arr):
+    """Returns minimum element. Time: O(n), Space: O(1)"""
+    min_val = arr[0]
+    for num in arr[1:]:
+        if num < min_val:
+            min_val = num
+    return min_val
+
+
+
+# 3. Sum of Array Elements
+def array_sum(arr):
+    """Returns sum of elements. Time: O(n), Space: O(1)"""
+    total = 0
+    for num in arr:
+        total += num
+    return total
+
+
+
+# 4. Reverse Array
+def reverse_array(arr):
+    """Reverses array in place. Time: O(n), Space: O(1)"""
+    i, j = 0, len(arr) - 1
+    while i < j:
+        arr[i], arr[j] = arr[j], arr[i]
+        i += 1
+        j -= 1
+    return arr
+
+
+
+# 5. Check if Array is Sorted
+def is_sorted(arr):
+    """Returns True if sorted ascending. Time: O(n), Space: O(1)"""
+    for i in range(len(arr) - 1):
+        if arr[i] > arr[i+1]:
+            return False
+    return True
+
+
+
+# 6. Linear Search
+def linear_search(arr, key):
+    """Returns index of key or -1. Time: O(n), Space: O(1)"""
+    for i, val in enumerate(arr):
+        if val == key:
+            return i
+    return -1
+
+
+
+# 7. Binary Search (sorted array)
+def binary_search(arr, key):
+    """Returns index of key or -1. Time: O(log n), Space: O(1)"""
+    low, high = 0, len(arr)-1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == key:
+            return mid
+        elif arr[mid] < key:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+
+
+# 8. Second Largest Element
+def second_largest(arr):
+    """Returns second largest. Time: O(n), Space: O(1)"""
+    largest = second = -float('inf')
+    for num in arr:
+        if num > largest:
+            second = largest
+            largest = num
+        elif num > second and num != largest:
+            second = num
+    return second
+
+
+
+# 9. Count Even Numbers
+def count_even(arr):
+    """Counts even numbers. Time: O(n), Space: O(1)"""
+    count = 0
+    for num in arr:
+        if num % 2 == 0:
+            count += 1
+    return count
+
+
+
+# 10. Count Odd Numbers
+def count_odd(arr):
+    """Counts odd numbers. Time: O(n), Space: O(1)"""
+    count = 0
+    for num in arr:
+        if num % 2 != 0:
+            count += 1
+    return count
+
+
+
+# 11. Find Duplicates
+def find_duplicates(arr):
+    """Returns list of duplicates. Time: O(n), Space: O(n)"""
+    seen, duplicates = set(), set()
+    for num in arr:
+        if num in seen:
+            duplicates.add(num)
+        else:
+            seen.add(num)
+    return list(duplicates)
+
+
+
+# 12. Remove Duplicates
+def remove_duplicates(arr):
+    """Returns array without duplicates. Time: O(n), Space: O(n)"""
+    seen, result = set(), []
+    for num in arr:
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+    return result
+
+
+
+# 13. Find Missing Number (1 to n)
+def missing_number(arr, n):
+    """Finds missing number from 1 to n. Time: O(n), Space: O(1)"""
+    return n*(n+1)//2 - sum(arr)
+
+
+
+# 14. Rotate Array by One (Right)
+def rotate_by_one(arr):
+    """Rotates array right by 1. Time: O(n), Space: O(1)"""
+    last = arr[-1]
+    for i in range(len(arr)-1, 0, -1):
+        arr[i] = arr[i-1]
+    arr[0] = last
+    return arr
+
+
+
+# 15. Merge Two Arrays
+def merge_arrays(a, b):
+    """Merges two arrays. Time: O(n+m), Space: O(n+m)"""
+    return a + b
+
+
+
+# 16. Two Sum (Hashing)
+def two_sum(arr, target):
+    """Returns first pair indices that sum to target. Time: O(n), Space: O(n)"""
+    seen = {}
+    for i, val in enumerate(arr):
+        diff = target - val
+        if diff in seen:
+            return seen[diff], i
+        seen[val] = i
+    return -1
+
+
+
+# ------------------------------
+#       STRING PROBLEMS
+# ------------------------------
+
+
+
+# 17. Reverse String
+def reverse_string(s):
+    """Reverses a string. Time: O(n), Space: O(n)"""
+    return s[::-1]
+
+
+
+# 18. Palindrome String
+def is_palindrome(s):
+    """Checks if string is palindrome. Time: O(n), Space: O(1)"""
+    i, j = 0, len(s)-1
+    while i < j:
+        if s[i] != s[j]:
+            return False
+        i += 1
+        j -= 1
+    return True
+
+
+
+# 19. Count Characters
+def char_count(s):
+    """Counts characters in string. Time: O(n), Space: O(1)"""
+    count = 0
+    for _ in s:
+        count += 1
+    return count
+
+
+
+# 20. Count Vowels
+def count_vowels(s):
+    """Counts vowels. Time: O(n), Space: O(1)"""
+    vowels = "aeiouAEIOU"
+    return sum(1 for ch in s if ch in vowels)
+
+
+
+# 21. Count Consonants
+def count_consonants(s):
+    """Counts consonants. Time: O(n), Space: O(1)"""
+    vowels = "aeiouAEIOU"
+    return sum(1 for ch in s if ch.isalpha() and ch not in vowels)
+
+
+
+# 22. Count Words
+def count_words(s):
+    """Counts words in string. Time: O(n), Space: O(1)"""
+    count = 0
+    in_word = False
+    for ch in s:
+        if ch != ' ' and not in_word:
+            count += 1
+            in_word = True
+        elif ch == ' ':
+            in_word = False
+    return count
+
+
+
+# 23. Reverse Words in a String
+def reverse_words(s):
+    """Reverses each word in a string. Time: O(n), Space: O(n)"""
+    words = s.split()
+    return ' '.join(word[::-1] for word in words)
+
+
+
+# 24. Largest Word in String
+def largest_word(s):
+    """Finds largest word in string. Time: O(n), Space: O(n)"""
+    words = s.split()
+    largest = ""
+    for w in words:
+        if len(w) > len(largest):
+            largest = w
+    return largest
+
+
+
+# 25. Check Anagram
+def is_anagram(s1, s2):
+    """Checks if two strings are anagrams. Time: O(n), Space: O(n)"""
+    if len(s1) != len(s2):
+        return False
+    freq = {}
+    for ch in s1:
+        freq[ch] = freq.get(ch, 0) + 1
+    for ch in s2:
+        if ch not in freq or freq[ch] == 0:
+            return False
+        freq[ch] -= 1
+    return True
+
+
+
+# 26. Count Character Frequency
+def char_frequency(s):
+    """Counts frequency of each character. Time: O(n), Space: O(n)"""
+    freq = {}
+    for ch in s:
+        freq[ch] = freq.get(ch, 0) + 1
+    return freq
+
+
+
+# 27. Replace Character
+def replace_char(s, old, new):
+    """Replaces all occurrences of old with new. Time: O(n), Space: O(n)"""
+    return ''.join(new if ch == old else ch for ch in s)
+
+
+
+# 28. Remove Character
+def remove_char(s, target):
+    """Removes all occurrences of target. Time: O(n), Space: O(n)"""
+    return ''.join(ch for ch in s if ch != target)
+
+
+
+# 29. Check Substring
+def check_substring(s, sub):
+    """Checks if substring exists. Time: O(n*m), Space: O(1)"""
+    for i in range(len(s)-len(sub)+1):
+        if s[i:i+len(sub)] == sub:
+            return True
+    return False
+
+
+
+# 30. Count Digits in String
+def count_digits(s):
+    """Counts digits in string. Time: O(n), Space: O(1)"""
+    return sum(1 for ch in s if ch.isdigit())
+
+
+
+# 31. Count Special Characters
+def count_special(s):
+    """Counts special characters excluding spaces. Time: O(n), Space: O(1)"""
+    return sum(1 for ch in s if not ch.isalnum() and ch != ' ')
+
+
+
+# 32. Array Palindrome Check
+def array_palindrome(arr):
+    """Checks if array is palindrome. Time: O(n), Space: O(1)"""
+    i, j = 0, len(arr)-1
+    while i < j:
+        if arr[i] != arr[j]:
+            return False
+        i += 1
+        j -= 1
+    return True
+
+
+
+# 33. First Repeating Element
+def first_repeating(arr):
+    """Returns first repeating element. Time: O(n), Space: O(n)"""
+    seen = set()
+    for x in arr:
+        if x in seen:
+            return x
+        seen.add(x)
+    return None
+
+
+
+# 34. Sort String
+def sort_string(s):
+    """Sorts characters in string. Time: O(n log n), Space: O(n)"""
+    return ''.join(sorted(s))
+
+
+
+# 35. Remove Vowels
+def remove_vowels(s):
+    """Removes vowels from string. Time: O(n), Space: O(n)"""
+    vowels = "aeiouAEIOU"
+    return ''.join(ch for ch in s if ch not in vowels)
+
+
+
+# 36. Intersection of Arrays
+def intersection(a, b):
+    """Returns intersection of two arrays. Time: O(n+m), Space: O(m)"""
+    set_b = set(b)
+    return [x for x in a if x in set_b]
+
+# 37. Union of Arrays
+def union(a, b):
+    """Returns union of two arrays. Time: O(n+m), Space: O(n+m)"""
+    return list(set(a) | set(b))
+
+
+
+# 38. Maximum Sum Subarray (Kadane's Algorithm)
+def max_subarray(arr):
+    """Finds maximum sum subarray. Time: O(n), Space: O(1)"""
+    current = max_sum = arr[0]
+    for num in arr[1:]:
+        current = max(num, current + num)
+        max_sum = max(max_sum, current)
+    return max_sum
+
+
+
+# 39. Concatenate Two Strings
+def concatenate(s1, s2):
+    """Concatenates two strings. Time: O(n+m), Space: O(n+m)"""
+    return s1 + s2
+
+
+
+# 40. Split String by Space
+def split_string(s):
+    """Splits string into words. Time: O(n), Space: O(n)"""
+    words = []
+    word = ""
+    for ch in s:
+        if ch == ' ':
+            if word:
+                words.append(word)
+            word = ""
+        else:
+            word += ch
+    if word:
+        words.append(word)
+    return words
+
+
+
+# 41. First Non-Repeating Character
+def first_non_repeating(s):
+    """Finds first non-repeating character. Time: O(n), Space: O(n)"""
+    freq = {}
+    for ch in s:
+        freq[ch] = freq.get(ch, 0) + 1
+    for ch in s:
+        if freq[ch] == 1:
+            return ch
+    return None
+
